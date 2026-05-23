@@ -1,0 +1,2 @@
+1. Backup the folder C:\Program Files\Novation\Bass-Station\Resources (in case you want to revert to the original skin without reinstalling the plugin).
+2. Overwrite files in C:\Program Files\Novation\Bass-Station\Resources with these.

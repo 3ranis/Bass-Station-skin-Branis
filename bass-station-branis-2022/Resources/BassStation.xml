@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<plugin name="BassStation" w="1248" h="470">
+    <resource name="background" fn="bg.png" />
+    <parameters>
+        <parameter id="0" name="Osc Voice Mode" type="enum" min="0" max="2" def="0">
+            <display value="0" name="Auto"/>
+            <display value="1" name="Single"/>
+            <display value="2" name="Multi"/>
+        </parameter>    
+        <parameter id="1" name="Osc1 Waveform" type="enum" min="0" max="1" def="0">
+            <display value="0" name="Sawtooth"/>
+            <display value="1" name="Square"/>
+        </parameter>
+        <parameter id="2" name="Osc1 Mod Env" type="int" min="-64" max="63" def="0"/>
+        <parameter id="3" name="Osc1 Lfo1" type="int" min="-64" max="63" def="0"/>
+        <parameter id="4" name="Osc1 PWM Source" type="enum" min="0" max="2" def="0">
+            <display value="0" name="Env 2"/>
+            <display value="1" name="Manual"/>
+            <display value="2" name="Lfo"/>
+        </parameter>   
+        <parameter id="5" name="Osc1 Pulse Width" type="int" min="-64" max="63" def="0"/>
+        <parameter id="6" name="Osc2 Waveform" type="enum" min="0" max="1" def="0">
+            <display value="0" name="Sawtooth"/>
+            <display value="1" name="Square"/>
+        </parameter>        
+        <parameter id="7" name="Osc2 Octave" type="enum" min="0" max="3" def="0">
+            <display value="0" name="16"/>
+            <display value="1" name="8"/>
+            <display value="2" name="4"/>
+            <display value="3" name="2"/>
+        </parameter>
+        <parameter id="8" name="Osc2 Semitone" type="int" min="0" max="12" def="0"/>
+        <parameter id="9" name="Osc2 Detune" type="int" min="-64" max="63" def="0"/>
+        <parameter id="10" name="Osc2 Mod Env" type="int" min="-64" max="63" def="0"/>
+        <parameter id="11" name="Osc2 Lfo1" type="int" min="-64" max="63" def="0"/>
+        <parameter id="12" name="Osc2 PWM Source" type="enum" min="0" max="2" def="0">
+            <display value="0" name="Env 2"/>
+            <display value="1" name="Manual"/>
+            <display value="2" name="Lfo"/>
+        </parameter>
+        <parameter id="13" name="Osc2 Pulse Width" type="int" min="-64" max="63" def="0"/>
+        <parameter id="14" name="Osc Sync" type="bool"/>    
+        <parameter id="15" name="Mix" type="int" min="-64" max="63" def="0"/>
+        <parameter id="16" name="Filter Frequency" type="int" min="0" max="127" def="127"/>
+        <parameter id="17" name="Filter Resonance" type="int" min="0" max="127" def="0"/>
+        <parameter id="18" name="Filter Slope" type="enum" min="0" max="1" def="0">
+            <display value="0" name="12dB"/>
+            <display value="1" name="24dB"/>
+        </parameter>
+        <parameter id="19" name="Mod Env > Filter Freq" type="int" min="-64" max="63" def="0"/>
+        <parameter id="20" name="Lfo > Filter Freq" type="int" min="-64" max="63" def="0"/>    
+        <parameter id="21" name="Mod Attack" type="int" min="0" max="127" def="0"/>
+        <parameter id="22" name="Mod Decay" type="int" min="0" max="127" def="0"/>
+        <parameter id="23" name="Mod Sustain" type="int" min="0" max="127" def="0"/>
+        <parameter id="24" name="Mod Release" type="int" min="0" max="127" def="0"/>
+        <parameter id="25" name="Mod Velocity" type="int" min="0" max="127" def="0"/>    
+        <parameter id="26" name="Amp Attack" type="int" min="0" max="127" def="0"/>
+        <parameter id="27" name="Amp Decay" type="int" min="0" max="127" def="0"/>
+        <parameter id="28" name="Amp Sustain" type="int" min="0" max="127" def="0"/>
+        <parameter id="29" name="Amp Release" type="int" min="0" max="127" def="0"/>
+        <parameter id="30" name="Amp Velocity " type="int" min="0" max="127" def="0"/>
+        <parameter id="31" name="Lfo Waveform" type="enum" min="0" max="2" def="0">
+            <display value="0" name="Random"/>
+            <display value="1" name="Triangle"/>
+            <display value="2" name="Sawtooth"/>
+        </parameter>     
+        <parameter id="32" name="Lfo Speed" type="int" min="0" max="127" def="0"/>
+        <parameter id="33" name="Lfo Delay" type="int" min="0" max="127" def="0"/>
+        <parameter id="34" name="Lfo Sync Rate" type="enum" min="0" max="16" def="0" >
+            <display value="0" name="OFF"/>
+			<display value="1" name="32nd T" />
+			<display value="2" name="32nd" />
+			<display value="3" name="16th T" />
+			<display value="4" name="16th" />
+			<display value="5" name="8th T" />
+			<display value="6" name="16th D" />
+			<display value="7" name="8th" />
+			<display value="8" name="4th T" />
+			<display value="9" name="8th D" />
+			<display value="10" name="4th" />
+			<display value="11" name="2nd T" />
+			<display value="12" name="4th D" />
+			<display value="13" name="2nd" />
+			<display value="14" name="1Bar T" />
+			<display value="15" name="2Bar D" />
+			<display value="16" name="1 Bar" />
+		</parameter>
+        <parameter id="35" name="Master Level" type="int" min="0" max="127" def="0"/>    
+        <parameter id="36" name="Portamento" type="int" min="0" max="127" def="0"/>
+        <parameter id="37" name="Osc Bend Depth" type="int" min="0" max="12" def="0"/>
+        <parameter id="38" name="Filter Modwheel" type="int" min="0" max="15" def="0"/>
+        <parameter id="39" name="Pitch Modwheel" type="int" min="0" max="15" def="0"/>
+        <parameter id="40" name="Env Bias Breath" type="int" min="0" max="15" def="0"/>
+        <parameter id="41" name="Env Bias Aftertouch" type="int" min="0" max="15" def="0"/>
+        <parameter id="42" name="PMod Breath" type="int" min="0" max="7" def="0"/>
+        <parameter id="43" name="PMod Aftertouch" type="int" min="0" max="7" def="0"/>
+        <parameter id="44" name="FMod Breath" type="int" min="0" max="7" def="0"/>
+        <parameter id="45" name="FMod Aftertouch" type="int" min="0" max="7" def="0"/>
+        <parameter id="46" name="Master Tune" type="int" min="-64" max="63" def="0"/>
+        <parameter id="47" name="Midi Clock Source" type="int" min="0" max="1" def="0"/>
+        <parameter id="48" name="Setup Tab" type="bool" automate="false"/>
+        <parameter id="49" name="Keyboard Octave" type="int" min="-2" max="2" def="0" automate="false" />
+        <parameter id="50" name="Lfo Phase Indicator" type="bool" automate="false" />         
+        <parameter id="51" name="Midi Activity" type="bool" automate="false" />
+        <parameter id="52" name="Memory Restore" type="int" min="0" max="2" def="0" automate="false" />
+        <parameter id="53" name="Memory Import" type="bool" automate="false" />
+        <parameter id="54" name="Memory Export" type="int" min="0" max="2" def="0" automate="false" />          
+        <parameter id="55" name="Prefs Pot Type" type="bool" automate="false"/>      
+        <parameter id="56" name="Prefs Auto Write" type="bool" automate="false" />
+        <parameter id="57" name="Prefs Num Pad Program Select" type="bool" automate="false" />        
+        <parameter id="58" name="ModWheel" type="int" min="0" max="127" def="0" automate="false" />
+        <parameter id="59" name="PitchBend" type="int" min="-63" max="63" def="0" automate="false" />        
+		<parameter id="60" name="Patch Inc" type="int" min="0" max="2" def="0" automate="false" />
+		<parameter id="61" name="Patch Dec" type="int" min="0" max="2" def="0" automate="false" />
+		<parameter id="62" name="Octave Inc" type="bool" automate="false" />
+		<parameter id="63" name="Octave Dec" type="bool" automate="false" />
+        <parameter id="64" name="Program Compare" type="bool" automate="false"/>
+        <parameter id="65" name="Program Write" type="bool" def="0" automate="false"/>
+        <parameter id="66" name="Program Write Confirm" type="bool" automate="false" />         
+        <parameter id="67" name="Mapping Select" type="int" min="0" max="1" def="0" automate="false" />       
+    </parameters>
+    <controls>
+        <control class="IBitmapControl" x="36" y="240">
+            <resource fn="lcd.png" />
+            <param_binding id="-1" />
+        </control>
+		<control class="PresetName" x="48" y="252" num_chars="16" spacing="0" align="left">
+			<resource fn="lcd_text.png" stacks="95" stack_direction="horizontal"  />
+			<param_binding id="-1" />
+		</control>
+		<control class="PresetNumber" x="48" y="271" num_chars="16" spacing="0" read_only="true" align="left">
+			<resource fn="lcd_text.png" stacks="95" stack_direction="horizontal"  />
+			<param_binding id="-1" />
+		</control>
+        <control class="PresetButton" x="149" y="350" stack_off="2" stack_push="3" stack_on="1">
+            <resource fn="button_simple.png" stacks="2" stack_direction="horizontal" />
+            <param_binding id="61" ref="patch dec" />
+        </control>
+        <control class="PresetButton" x="220" y="350" stack_off="2" stack_push="3" stack_on="1">
+            <resource fn="button_simple.png" stacks="2" stack_direction="horizontal" />
+            <param_binding id="60" ref="patch inc" />
+        </control>
+        <control class="PresetButton" x="149" y="407" stack_off="2" stack_push="3" stack_on="1">
+            <resource fn="button_simple.png" stacks="2" stack_direction="horizontal" />
+            <param_binding id="63" ref="octave dec" />
+        </control>
+        <control class="PresetButton" x="220" y="407" stack_off="2" stack_push="3" stack_on="1">
+            <resource fn="button_simple.png" stacks="2" stack_direction="horizontal" />
+            <param_binding id="62" ref="octave inc" />
+        </control>  
+        <control class="ToggleButton" x="379" y="238" stack_off="2" stack_push="3" stack_on="1">
+            <resource fn="button_write.png" stacks="3" stack_direction="horizontal" />
+            <param_binding id="65" ref="prog write" />
+        </control>        
+        <control class="IContactControl" x="499" y="238">
+            <resource fn="button.png" stacks="3" stack_direction="horizontal" />
+            <param_binding id="66" ref="prog confirm" />
+        </control> 
+        <control class="IContactControl" x="619" y="238">
+            <resource fn="button.png" stacks="3" stack_direction="horizontal" />
+            <param_binding id="64" ref="prog compare" />
+        </control>
+        <control class="MidiIndicator" x="723" y="242">
+            <resource fn="led.png" stacks="3" stack_direction="horizontal"/>
+            <param_binding id="51" ref="midi activity" />
+        </control>      
+        <control class="PitchWheel" x="37" y="322" direction="vertical" gearing="1.0" autoReturn="true">
+            <resource fn="modwheel.png" stacks="51" stack_direction="horizontal"/>
+            <param_binding id="59" ref="pitchbend"/>
+        </control>        
+        <control class="ModWheel" x="97" y="322" direction="vertical" gearing="1.0" autoReturn="false">
+            <resource fn="modwheel.png" stacks="51" stack_direction="horizontal"/>
+            <param_binding id="58" ref="modwheel"/>
+        </control>         
+        <control class="Keyboard" x="296" y="273" w="928" h="195" keys="49">
+            <resource fn="key.png" stacks="2" stack_direction="horizontal"/>
+            <resource fn="key.png" stacks="2" stack_direction="horizontal"/>
+            <resource fn="key.png" stacks="2" stack_direction="horizontal"/>
+            <resource fn="key.png" stacks="2" stack_direction="horizontal"/>
+            <resource fn="key.png" stacks="2" stack_direction="horizontal"/>
+            <resource fn="key.png" stacks="2" stack_direction="horizontal"/>
+            <resource fn="key.png" stacks="2" stack_direction="horizontal"/>
+            <resource fn="key.png" stacks="2" stack_direction="horizontal"/>
+            <resource fn="key_blk.png" stacks="2" stack_direction="horizontal"/>
+            <resource fn="key_sh_wht.png"/>
+			<resource fn="key_sh_bd_wd.png"/>
+			<resource fn="key_sh_bd_wu.png"/>
+			<resource fn="key_sh_bu_wd.png"/>
+			<resource fn="key_sh_bu_wu.png"/>
+			<param_binding id="49" ref="octave" read_only="true"/>
+        </control>
+        <control class="IKnobMultiControl" x="26" y="42" direction="vertical" gearing="4.0">
+            <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+            <param_binding id="35" ref="master level"/>
+        </control>
+        <control class="IKnobMultiControl" x="26" y="152" direction="vertical" gearing="4.0">
+            <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+            <param_binding id="46" ref="master tune cents"/>
+        </control>
+        <control class="IKnobMultiControl" x="86" y="42" direction="vertical" gearing="4.0">
+            <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+            <param_binding id="36" ref="portamento time"/>
+        </control>
+        <control class="ISwitchControl" x="100" y="173">
+            <resource fn="switch_2_h.png" stacks="2" stack_direction="horizontal"/>
+            <param_binding id="14" ref="osc sync"/>
+        </control>
+        <control class="IKnobMultiControl" x="146" y="42" direction="vertical" gearing="4.0">
+            <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+            <param_binding id="32" ref="lfo speed"/>
+        </control>
+        <control class="PhaseIndicator" x="204" y="63">
+            <resource fn="led.png" stacks="3" stack_direction="horizontal" />
+            <param_binding id="50" ref="lfo phase" />
+        </control>        
+        <control class="IKnobMultiControl" x="146" y="152" direction="vertical" gearing="4.0">
+            <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+            <param_binding id="33" ref="lfo delay"/>
+        </control>
+        <control class="ISwitchControl" x="225" y="173">
+            <resource fn="switch_3_h.png" stacks="3" stack_direction="horizontal"/>
+            <param_binding id="31" ref="lfo waveform"/>
+        </control>
+        <control class="IBitmapControl" x="222" y="61">
+            <resource fn="lcd_small.png"/>
+            <param_binding id="-1"/>
+        </control>
+        <control class="Menu" x="222" y="61" w="48" h="20">
+            <param_binding id="34" ref="lfo sync rate"/>
+        </control>
+        <control class="LCDText" x="226" y="67" num_chars="6" spacing="0" read_only="true" align="center">
+            <resource fn="lcd_text_small.png" stacks="93" stack_direction="horizontal"/>
+            <param_binding id="34" ref="lfo sync rate"/>
+        </control>
+        <control class="IKnobMultiControl" x="286" y="42" direction="vertical" gearing="4.0">
+            <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+            <param_binding id="15" ref="osc1 level"/>
+        </control>
+        <control class="ISwitchControl" x="300" y="173">
+            <resource fn="switch_2_h.png" stacks="2" stack_direction="horizontal"/>
+            <param_binding id="1" ref="osc1 waveform"/>
+        </control>
+        <control class="IKnobMultiControl" x="346" y="42" direction="vertical" gearing="4.0">
+            <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+            <param_binding id="9" ref="osc2 cents"/>
+        </control>
+        <control class="ISwitchControl" x="348" y="173">
+            <resource fn="switch_4_h.png" stacks="4" stack_direction="horizontal"/>
+            <param_binding id="7" ref="osc2 octave"/>
+        </control>
+        <control class="IKnobMultiControl" x="406" y="42" direction="vertical" gearing="4.0">
+            <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+            <param_binding id="8" ref="osc2 semi"/>
+        </control>
+        <control class="ISwitchControl" x="420" y="173">
+            <resource fn="switch_2_h.png" stacks="2" stack_direction="horizontal"/>
+            <param_binding id="6" ref="osc2 waveform"/>
+        </control>
+        <control class="ToggleButton" x="887" y="238" stack_off="2" stack_push="3" stack_on="1">
+            <resource fn="setup_bt.png" stacks="3" stack_direction="horizontal" />
+            <param_binding id="48" ref="setup" value_on="0" range_on="1" />
+        </control>        
+        <group_control class="IGroupControl">
+            <param_binding id="48" ref="setup" />
+            <group>
+                <control class="IKnobMultiControl" x="466" y="42" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="2" ref="osc1 mod env"/>
+                </control>
+                <control class="IKnobMultiControl" x="466" y="152" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="10" ref="osc2 mod env"/>
+                </control>
+                <control class="IKnobMultiControl" x="526" y="42" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="3" ref="osc1 lfo mod"/>
+                </control>
+                <control class="IKnobMultiControl" x="526" y="152" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="11" ref="osc2 lfo mod"/>
+                </control>
+                <control class="IKnobMultiControl" x="586" y="42" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="5" ref="osc1 pwm"/>
+                </control>
+                <control class="IKnobMultiControl" x="586" y="152" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="13" ref="osc2 pwm"/>
+                </control>
+                <control class="ISwitchControl" x="649" y="50" vertical="true">
+                    <resource fn="switch_3_v.png" stacks="3" stack_direction="horizontal"/>
+                    <param_binding id="4" ref="osc1 pwm select"/>
+                </control>
+                <control class="ISwitchControl" x="649" y="160" vertical="true">
+                    <resource fn="switch_3_v.png" stacks="3" stack_direction="horizontal"/>
+                    <param_binding id="12" ref="osc2 pwm select"/>
+                </control>
+                <control class="ISwitchControl" x="768" y="217">
+                    <resource fn="switch_2_h.png" stacks="3" stack_direction="horizontal"/>
+                    <param_binding id="18" ref="filter slope"/>
+                </control>
+                <control class="IKnobMultiControl" x="708" y="42" direction="vertical" gearing="4.0">
+                    <resource fn="knob_big.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="16" ref="filter cutoff"/>
+                </control>
+                <control class="IKnobMultiControl" x="718" y="142" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="20" ref="lfo2 mod"/>
+                </control>
+                <control class="IKnobMultiControl" x="790" y="52" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="17" ref="filter res"/>
+                </control>
+                <control class="IKnobMultiControl" x="790" y="142" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="19" ref="filter mod env"/>
+                </control>
+                <control class="IKnobMultiControl" x="854" y="42" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="26" ref="amp env attack"/>
+                </control>
+                <control class="IKnobMultiControl" x="854" y="152" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="21" ref="mod env attack"/>
+                </control>
+                <control class="IKnobMultiControl" x="914" y="42" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="27" ref="amp env decay"/>
+                </control>
+                <control class="IKnobMultiControl" x="914" y="152" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="22" ref="mod env decay"/>
+                </control>
+                <control class="IKnobMultiControl" x="974" y="42" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="28" ref="amp env sustain"/>
+                </control>
+                <control class="IKnobMultiControl" x="974" y="152" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="23" ref="mod env sustain"/>
+                </control>
+                <control class="IKnobMultiControl" x="1034" y="42" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="29" ref="amp env release"/>
+                </control>
+                <control class="IKnobMultiControl" x="1034" y="152" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="24" ref="mod env release"/>
+                </control>
+                <control class="IKnobMultiControl" x="1094" y="42" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="30" ref="amp env vel mod"/>
+                </control>
+                <control class="IKnobMultiControl" x="1094" y="152" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="25" ref="mod env vel mod"/>
+                </control>
+                <control class="ISwitchControl" x="1165" y="105" vertical="true">
+                    <resource fn="switch_3_v.png" stacks="3" stack_direction="horizontal"/>
+                    <param_binding id="0" ref="voice type"/>
+                </control>
+            </group>
+            <group>
+                <control class="IBitmapControl" x="468" y="0">
+                    <resource fn="bg_setup.png"/>
+                    <param_binding id="-1"/>
+                </control>
+				<control class="VersionLabel" x="1040" y="59" num_chars="15" spacing="0" read_only="true" align="left">
+					<resource fn="lcd_text_small.png" stacks="93" stack_direction="horizontal"  />
+					<param_binding id="-1" />
+				</control>                
+                <control class="IKnobMultiControl" x="466" y="152" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="37" ref="osc bend amount"/>
+                </control>
+                <control class="IKnobMultiControl" x="466" y="42" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="38" ref="filter modwheel depth"/>
+                </control>
+                <control class="IKnobMultiControl" x="526" y="42" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="39" ref="osc modwheel depth"/>
+                </control>
+                <control class="IKnobMultiControl" x="586" y="42" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="41" ref="env bias aftertouch"/>
+                </control>
+                <control class="IKnobMultiControl" x="646" y="42" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="45" ref="filter mod aftertouch"/>
+                </control>
+                <control class="IKnobMultiControl" x="706" y="42" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="43" ref="pitch mod aftertouch"/>
+                </control>
+                <control class="IKnobMultiControl" x="766" y="42" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="40" ref="env bias breath"/>
+                </control>
+                <control class="IKnobMultiControl" x="826" y="42" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="44" ref="filter mod breath"/>
+                </control>
+                <control class="IKnobMultiControl" x="886" y="42" direction="vertical" gearing="4.0">
+                    <resource fn="knob.png" stacks="51" stack_direction="horizontal"/>
+                    <param_binding id="42" ref="pitch mod breath"/>
+                </control>
+                <control class="ISwitchControl" x="611" y="173">
+                    <resource fn="switch_2_h.png" stacks="2" stack_direction="horizontal"/>
+                    <param_binding id="55" ref="prefs pot ctrl"/>
+                </control>
+                <control class="ISwitchControl" x="703" y="173">
+                    <resource fn="switch_2_h.png" stacks="2" stack_direction="horizontal"/>
+                    <param_binding id="56" ref="prefs autowrite"/>
+                </control>
+                <control class="ISwitchControl" x="795" y="173">
+                    <resource fn="switch_2_h.png" stacks="2" stack_direction="horizontal"/>
+                    <param_binding id="57" ref="prefs numpad"/>
+                </control>
+                <control class="ISwitchControl" x="887" y="173">
+                    <resource fn="switch_2_h.png" stacks="2" stack_direction="horizontal"/>
+                    <param_binding id="67" ref="prefs mapping"/>
+                </control>
+                <control class="RestoreButton" x="970" y="169">
+                    <resource fn="button_simple.png" stacks="2" stack_direction="horizontal" />
+                    <param_binding id="52" ref="memory restore" />
+                </control>
+                <control class="ImportButton" x="1062" y="169">
+                    <resource fn="button_simple.png" stacks="2" stack_direction="horizontal" />
+                    <param_binding id="53" ref="memory import" />
+                </control>
+                <control class="ExportButton" x="1154" y="169">
+                    <resource fn="button_simple.png" stacks="2" stack_direction="horizontal" />
+                    <param_binding id="54" ref="memory export" />
+                </control>                
+				<control class="IURLControl" x="1013" y="100" w="151" h="23" url="https://www.novationmusic.com" backup_url="https://www.novationmusic.com" error_msg="sorry, we couldn't open this page">
+					<param_binding id="-1" />
+				</control> 
+            </group>
+        </group_control>
+    </controls>
+</plugin>
